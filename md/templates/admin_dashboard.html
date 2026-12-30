@@ -1,2 +1,119 @@
-<h1>Administrator Dashboard</h1>
-<p>Welcome to MediStock Admin Panel.</p>
+{% extends "base.html" %}
+
+{% set active_page = "dashboard" %}
+
+{% block title %}Admin Dashboard | MediStock{% endblock %}
+
+{% block header_title %}Administrator Dashboard{% endblock %}
+
+
+{% block content %}
+
+    <!-- WELCOME SECTION -->
+    <section class="dashboard-welcome">
+
+        <div class="welcome-text">
+
+            <span class="dashboard-tag">ADMIN OVERVIEW</span>
+
+            <h2>Welcome back, Administrator!</h2>
+
+            <p>
+                Manage your hospital inventory efficiently.
+                Keep track of medical supplies and maintain
+                an organized inventory.
+            </p>
+
+            <a href="{{ url_for('inventory') }}"
+               class="dashboard-primary-btn">
+                Explore Inventory <span>→</span>
+            </a>
+
+        </div>
+
+        <div class="welcome-decoration">
+            <div class="decoration-circle">
+                <span>✚</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- QUICK ACTIONS -->
+    <section class="quick-actions-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-eyebrow">MANAGEMENT</span>
+                <h2>Quick Actions</h2>
+                <p>Choose an action to manage your inventory.</p>
+            </div>
+        </div>
+
+
+        <div class="quick-actions-grid">
+
+            <a href="{{ url_for('inventory') }}"
+               class="action-card">
+
+                <div class="action-icon inventory-icon">
+                    ▤
+                </div>
+
+                <div class="action-card-content">
+                    <h3>View Inventory</h3>
+
+                    <p>
+                        Browse and manage all available
+                        medical supplies.
+                    </p>
+                </div>
+
+                <span class="action-arrow">↗</span>
+
+            </a>
+
+
+            <a href="{{ url_for('add_inventory') }}"
+               class="action-card">
+
+                <div class="action-icon add-icon">
+                    ＋
+                </div>
+
+                <div class="action-card-content">
+                    <h3>Add New Item</h3>
+
+                    <p>
+                        Add new medical products
+                        to the inventory.
+                    </p>
+                </div>
+
+                <span class="action-arrow">↗</span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INFORMATION -->
+    <section class="dashboard-information">
+
+        <div class="information-icon">i</div>
+
+        <div>
+            <h3>Inventory Management</h3>
+
+            <p>
+                Use the inventory section to view,
+                add, update and manage your medical stock.
+            </p>
+        </div>
+
+    </section>
+
+{% endblock %}

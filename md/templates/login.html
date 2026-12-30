@@ -1,36 +1,118 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MediStock Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediStock | Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
 
-    <h1>MediStock</h1>
-    <h2>Hospital Inventory Management System</h2>
+<body class="login-page">
 
-    <h3>Login</h3>
+    <main class="login-container">
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+        <!-- Left Welcome Section -->
+        <section class="login-welcome">
 
-    <form method="POST" action="{{ url_for('login') }}">
+            <div class="brand">
+                <div class="brand-icon">M</div>
+                <span>MediStock</span>
+            </div>
 
-        <label>Username</label>
-        <input type="text" name="username" required>
+            <div class="welcome-content">
+                <span class="welcome-tag">SMART INVENTORY MANAGEMENT</span>
 
-        <br><br>
+                <h1>Manage your medical inventory with confidence.</h1>
 
-        <label>Password</label>
-        <input type="password" name="password" required>
+                <p>
+                    A smarter way to manage hospital supplies,
+                    monitor stock and keep everything organized.
+                </p>
 
-        <br><br>
+                <div class="welcome-feature">
+                    <span class="feature-check">✓</span>
+                    Easy inventory management
+                </div>
 
-        <button type="submit">Login</button>
+                <div class="welcome-feature">
+                    <span class="feature-check">✓</span>
+                    Real-time stock monitoring
+                </div>
 
-    </form>
+                <div class="welcome-feature">
+                    <span class="feature-check">✓</span>
+                    Organized hospital supplies
+                </div>
+            </div>
+
+            <div class="welcome-footer">
+                MediStock · Hospital Inventory Management System
+            </div>
+
+        </section>
+
+
+        <!-- Right Login Section -->
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="login-heading">
+                    <span class="login-label">WELCOME BACK</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your credentials to access MediStock.</p>
+                </div>
+
+                {% if error %}
+                    <div class="login-error" role="alert">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{{ url_for('login') }}">
+
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Sign In
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-bottom">
+                    Secure access for authorized Admin and Staff.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>

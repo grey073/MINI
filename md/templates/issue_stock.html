@@ -1,42 +1,122 @@
- 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Issue Stock - MediStock</title>
-</head>
-<body>
 
-    <h1>Issue Inventory Stock</h1>
+{% extends "base.html" %}
 
-    <h3>{{ item['item_name'] }}</h3>
+{% set active_page = "inventory" %}
 
-    <p>Available Quantity: {{ item['quantity'] }}</p>
+{% block title %}Issue Stock | MediStock{% endblock %}
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+{% block header_title %}Issue Medical Stock{% endblock %}
 
-    <form method="POST">
+{% block content %}
 
-        <label>Quantity to Issue:</label>
-        <input
-            type="number"
-            name="quantity"
-            min="1"
-            max="{{ item['quantity'] }}"
-            required
-        >
+<section class="add-item-page">
 
-        <br><br>
+    <!-- PAGE INTRO -->
+    <div class="add-item-intro">
+        <span class="section-eyebrow">STOCK OPERATIONS</span>
+        <h2>Issue Medical Supplies</h2>
+        <p>Record the quantity of medical supplies issued from inventory.</p>
+    </div>
 
-        <button type="submit">Issue Stock</button>
+    <!-- ISSUE CARD -->
+    <div class="add-item-card">
 
-    </form>
+        <div class="add-item-card-header">
+            <div class="add-form-icon">↗</div>
 
-    <br>
+            <div>
+                <h3>Issue Stock Details</h3>
+                <p>Review the item information before issuing stock.</p>
+            </div>
+        </div>
 
-    <a href="{{ url_for('inventory') }}">Back to Inventory</a>
+        {% if error %}
+        <div class="add-form-error" role="alert">
+            <span>!</span>
+            {{ error }}
+        </div>
+        {% endif %}
 
-</body>
-</html>
+        <!-- ITEM INFORMATION -->
+        <div class="issue-item-details">
+
+            <div class="issue-detail">
+                <span>ITEM NAME</span>
+                <strong>{{ item['item_name'] }}</strong>
+            </div>
+
+            <div class="issue-detail">
+                <span>CATEGORY</span>
+                <strong>{{ item['category'] }}</strong>
+            </div>
+
+            <div class="issue-detail">
+                <span>AVAILABLE QUANTITY</span>
+                <strong class="available-quantity">
+                    {{ item['quantity'] }} units
+                </strong>
+            </div>
+
+            <div class="issue-detail">
+                <span>SUPPLIER</span>
+                <strong>{{ item['supplier'] or 'Not specified' }}</strong>
+            </div>
+
+        </div>
+
+        <!-- ISSUE FORM -->
+        <form method="POST"
+              action="{{ url_for('issue_stock', item_id=item['item_id']) }}"
+              class="inventory-add-form">
+
+            <div class="inventory-form-group full-width">
+                <label for="quantity">
+                    Quantity to Issue <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    name="quantity"
+                    min="1"
+                    max="{{ item['quantity'] }}"
+                    value="{{ request.form.get('quantity', '') }}"
+                    placeholder="Enter quantity to issue"
+                    required
+                    {% if item['quantity'] == 0 %}disabled{% endif %}
+                >
+
+                <small class="issue-help">
+                    Maximum available quantity: {{ item['quantity'] }} units.
+                </small>
+            </div>
+
+            {% if item['quantity'] == 0 %}
+                <div class="issue-warning">
+                    This item is currently out of stock and cannot be issued.
+                </div>
+            {% endif %}
+
+            <div class="inventory-form-actions">
+
+                <a href="{{ url_for('inventory') }}"
+                   class="form-cancel-btn">
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    class="form-submit-btn"
+                    {% if item['quantity'] == 0 %}disabled{% endif %}>
+                    ↗ Confirm Issue
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

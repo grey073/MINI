@@ -1,2 +1,119 @@
-<h1>Staff Dashboard</h1>
-<p>Welcome to MediStock Staff Panel.</p>
+
+{% extends "base.html" %}
+
+{% set active_page = "staff_dashboard" %}
+
+{% block title %}Staff Dashboard | MediStock{% endblock %}
+
+{% block header_title %}Staff Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+<section class="dashboard-welcome">
+
+    <div class="welcome-text">
+
+        <span class="dashboard-tag">STAFF WORKSPACE</span>
+
+        <h2>Welcome back, Staff!</h2>
+
+        <p>
+            Manage medical stock efficiently.
+            View available supplies and issue the required
+            quantities whenever needed.
+        </p>
+
+        <a href="{{ url_for('inventory') }}"
+           class="dashboard-primary-btn">
+            View Inventory <span>→</span>
+        </a>
+
+    </div>
+
+    <div class="welcome-decoration">
+        <div class="decoration-circle">
+            <span>✚</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- STAFF QUICK ACTIONS -->
+<section class="quick-actions-section">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-eyebrow">STOCK OPERATIONS</span>
+            <h2>Quick Actions</h2>
+            <p>Access your daily inventory operations.</p>
+        </div>
+    </div>
+
+    <div class="quick-actions-grid">
+
+        <a href="{{ url_for('inventory') }}"
+           class="action-card">
+
+            <div class="action-icon inventory-icon">
+                ▤
+            </div>
+
+            <div class="action-card-content">
+                <h3>View Inventory</h3>
+
+                <p>
+                    Browse available medical supplies
+                    and check current stock quantities.
+                </p>
+            </div>
+
+            <span class="action-arrow">↗</span>
+
+        </a>
+
+
+        <a href="{{ url_for('inventory') }}"
+           class="action-card">
+
+            <div class="action-icon add-icon">
+                ↗
+            </div>
+
+            <div class="action-card-content">
+                <h3>Issue Stock</h3>
+
+                <p>
+                    Select an inventory item and issue
+                    the required quantity.
+                </p>
+            </div>
+
+            <span class="action-arrow">↗</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- INFORMATION -->
+<section class="dashboard-information">
+
+    <div class="information-icon">i</div>
+
+    <div>
+        <h3>Staff Access Information</h3>
+
+        <p>
+            You can view inventory and issue available stock.
+            Adding, updating and deleting inventory items
+            are restricted to administrators.
+        </p>
+    </div>
+
+</section>
+
+{% endblock %}

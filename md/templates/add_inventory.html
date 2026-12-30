@@ -1,50 +1,131 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Inventory - MediStock</title>
-</head>
-<body>
+{% extends "base.html" %}
 
-    <h1>Add Hospital Inventory</h1>
+{% set active_page = "add_inventory" %}
 
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
+{% block title %}Add New Item | MediStock{% endblock %}
 
-    <form method="POST">
+{% block header_title %}Add New Inventory Item{% endblock %}
 
-        <label>Item Name:</label>
-        <input type="text" name="item_name" required>
-        <br><br>
+{% block content %}
 
-        <label>Category:</label>
-        <select name="category" required>
-            <option value="">Select Category</option>
-            <option value="Medicine">Medicine</option>
-            <option value="Equipment">Equipment</option>
-        </select>
-        <br><br>
+<section class="add-item-page">
 
-        <label>Quantity:</label>
-        <input type="number" name="quantity" min="0" required>
-        <br><br>
+    <!-- PAGE INTRO -->
+    <div class="add-item-intro">
+        <span class="section-eyebrow">INVENTORY MANAGEMENT</span>
+        <h2>Add Medical Supplies</h2>
+        <p>Enter the product details below to add a new item to your inventory.</p>
+    </div>
 
-        <label>Expiry Date:</label>
-        <input type="date" name="expiry_date">
-        <br><br>
+    <!-- FORM CARD -->
+    <div class="add-item-card">
 
-        <label>Supplier:</label>
-        <input type="text" name="supplier">
-        <br><br>
+        <div class="add-item-card-header">
+            <div class="add-form-icon">＋</div>
+            <div>
+                <h3>Item Information</h3>
+                <p>Fill in the details of the medical product.</p>
+            </div>
+        </div>
 
-        <button type="submit">Add Item</button>
+        {% if error %}
+            <div class="add-form-error" role="alert">
+                <span>!</span>
+                {{ error }}
+            </div>
+        {% endif %}
 
-    </form>
+        <form method="POST"
+              action="{{ url_for('add_inventory') }}"
+              class="inventory-add-form">
 
-    <br>
-    <a href="{{ url_for('inventory') }}">Back to Inventory</a>
+            <div class="inventory-form-group full-width">
+                <label for="item_name">Item Name <span>*</span></label>
+                <input
+                    type="text"
+                    id="item_name"
+                    name="item_name"
+                    placeholder="Enter medical item name"
+                    value="{{ request.form.get('item_name', '') }}"
+                    required
+                >
+            </div>
 
-</body>
-</html>
+            <div class="inventory-form-grid">
+
+                <div class="inventory-form-group">
+                    <label for="category">Category <span>*</span></label>
+                    <select id="category" name="category" required>
+                        <option value="">Select category</option>
+                        <option value="Medicine"
+                            {% if request.form.get('category') == 'Medicine' %}selected{% endif %}>
+                            Medicine
+                        </option>
+                        <option value="Equipment"
+                            {% if request.form.get('category') == 'Equipment' %}selected{% endif %}>
+                            Equipment
+                        </option>
+                    </select>
+                </div>
+
+                <div class="inventory-form-group">
+                    <label for="quantity">Quantity <span>*</span></label>
+                    <input
+                        type="number"
+                        id="quantity"
+                        name="quantity"
+                        min="0"
+                        placeholder="Enter quantity"
+                        value="{{ request.form.get('quantity', '') }}"
+                        required
+                    >
+                </div>
+
+                <div class="inventory-form-group">
+                    <label for="expiry_date">Expiry Date</label>
+                    <input
+                        type="date"
+                        id="expiry_date"
+                        name="expiry_date"
+                        value="{{ request.form.get('expiry_date', '') }}"
+                    >
+                </div>
+
+                <div class="inventory-form-group">
+                    <label for="supplier">Supplier</label>
+                    <input
+                        type="text"
+                        id="supplier"
+                        name="supplier"
+                        placeholder="Enter supplier name"
+                        value="{{ request.form.get('supplier', '') }}"
+                    >
+                </div>
+
+            </div>
+
+            <p class="required-note">
+                <span>*</span> Required fields
+            </p>
+
+            <div class="inventory-form-actions">
+
+                <a href="{{ url_for('inventory') }}"
+                   class="form-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="form-submit-btn">
+                    <span>＋</span> Add Item
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

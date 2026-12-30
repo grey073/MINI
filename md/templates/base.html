@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}MediStock{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="app-page">
+
+    <div class="app-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <!-- BRAND -->
+            <a href="{% if session.get('role') == 'staff' %}{{ url_for('staff_dashboard') }}{% else %}{{ url_for('admin_dashboard') }}{% endif %}"
+               class="sidebar-brand">
+
+                <span class="sidebar-brand-icon">M</span>
+                <span>MediStock</span>
+
+            </a>
+
+            <div class="sidebar-section-label">WORKSPACE</div>
+
+            <!-- ROLE-BASED NAVIGATION -->
+            <nav class="sidebar-nav">
+
+                {% if session.get('role') == 'admin' %}
+
+                    <a href="{{ url_for('admin_dashboard') }}"
+                       class="sidebar-link {% if active_page|default('') == 'dashboard' %}active{% endif %}">
+
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+
+                    </a>
+
+                    <a href="{{ url_for('inventory') }}"
+                       class="sidebar-link {% if active_page|default('') == 'inventory' %}active{% endif %}">
+
+                        <span class="nav-icon">▤</span>
+                        Inventory
+
+                    </a>
+
+                    <a href="{{ url_for('add_inventory') }}"
+                       class="sidebar-link {% if active_page|default('') == 'add_inventory' %}active{% endif %}">
+
+                        <span class="nav-icon">＋</span>
+                        Add New Item
+
+                    </a>
+
+                {% elif session.get('role') == 'staff' %}
+
+                    <a href="{{ url_for('staff_dashboard') }}"
+                       class="sidebar-link {% if active_page|default('') == 'staff_dashboard' %}active{% endif %}">
+
+                        <span class="nav-icon">▦</span>
+                        Dashboard
+
+                    </a>
+
+                    <a href="{{ url_for('inventory') }}"
+                       class="sidebar-link {% if active_page|default('') == 'inventory' %}active{% endif %}">
+
+                        <span class="nav-icon">▤</span>
+                        Inventory
+
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+
+            <!-- USER PROFILE AND LOGOUT -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="user-avatar">
+                        {{ session.get('username', 'U')[0]|upper }}
+                    </div>
+
+                    <div class="user-details">
+
+                        <strong>
+                            {{ session.get('username', 'User') }}
+                        </strong>
+
+                        <span>
+                            {{ session.get('role', 'Account')|title }}
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('logout') }}"
+                   class="sidebar-logout">
+
+                    <span>↪</span>
+                    Logout
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="app-main">
+
+            <!-- HEADER -->
+            <header class="app-header">
+
+                <div>
+
+                    <div class="header-breadcrumb">
+                        MEDISTOCK
+                        <span>/</span>
+                        {{ session.get('role', 'USER')|upper }}
+                    </div>
+
+                    <h1>
+                        {% block header_title %}
+                            Dashboard
+                        {% endblock %}
+                    </h1>
+
+                </div>
+
+                <div class="header-status">
+
+                    <span class="status-indicator"></span>
+                    System Ready
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="app-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+
+                MediStock &copy; 2026.
+                Hospital Inventory Management System.
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
